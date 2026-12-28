@@ -4,7 +4,7 @@
   "private": true,
   "description": "Proof of concept: student storage booking. Localhost only.",
   "scripts": {
-    "vendor": "cp node_modules/flatpickr/dist/flatpickr.min.js node_modules/flatpickr/dist/flatpickr.min.css public/vendor/flatpickr/",
+    "vendor": "cp node_modules/flatpickr/dist/flatpickr.min.js node_modules/flatpickr/dist/flatpickr.min.css public/vendor/flatpickr/ && mkdir -p public/vendor/fonts && cp node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2 public/vendor/fonts/",
     "start": "npm run vendor && wrangler dev --ip 127.0.0.1 --port 3000",
     "deploy": "npm run vendor && wrangler deploy"
   },
@@ -13,6 +13,7 @@
     "flatpickr": "^4.6.13"
   },
   "devDependencies": {
+    "@fontsource-variable/manrope": "^6.0.0",
     "wrangler": "^4.177.0"
   }
 }

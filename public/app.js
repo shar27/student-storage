@@ -50,19 +50,43 @@ async function updateSummary() {
 
 // ---------- items ----------
 
+// Simple line icons, drawn on a 24 x 24 grid.
+const ICONS = {
+  standardBox: 'M3 8l9-4 9 4v9l-9 4-9-4zM3 8l9 4 9-4M12 12v9',
+  largeBox: 'M2 7h20v13H2zM2 7l3-4h14l3 4M10 11h4',
+  suitcase: 'M5 8h14v12H5zM9 8V4h6v4M9 11v6M15 11v6',
+  bike: 'M6 13a4 4 0 1 0 .01 0M18 13a4 4 0 1 0 .01 0M6 17l4-8h6l2 8M10 9l3 8M9 6h3M16 9l-1-3h2',
+  other: 'M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z',
+};
+
+function icon(key) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('class', 'icon');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(ns, 'path');
+  path.setAttribute('d', ICONS[key] || ICONS.other);
+  svg.append(path);
+  return svg;
+}
+
 function buildItems() {
   for (const [key, item] of Object.entries(config.items)) {
     const count = el('output', { textContent: '0' });
+    count.dataset.q = 0;
     const change = (delta) => {
       const q = Math.min(config.maxQuantityPerItem, Math.max(0, (state.items[key] || 0) + delta));
       state.items[key] = q;
       count.textContent = q;
+      count.dataset.q = q;
       if (key === 'other') $('#otherWrap').hidden = q === 0;
       updateSummary();
     };
     const button = (label, delta, aria) => el('button', { type: 'button', className: 'qty', textContent: label, ariaLabel: `${aria} ${item.label}`, onclick: () => change(delta) });
     $('#items').append(el('div', { className: 'item' },
-      el('div', {}, el('strong', { textContent: item.label }), el('span', { className: 'hint', textContent: `${money(item.pricePerMonth)} per month` })),
+      icon(key),
+      el('div', { className: 'name' }, el('strong', { textContent: item.label }), el('span', { className: 'hint', textContent: `${money(item.pricePerMonth)} / month` })),
       el('div', { className: 'stepper' }, button('−', -1, 'Remove'), count, button('+', 1, 'Add'))));
   }
 }
