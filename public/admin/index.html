@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin - Student Storage Demo</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>Student Storage Demo: admin</strong><a href="/">Booking page</a></header>
+  <div class="admin">
+    <div class="filters">
+      <label>Collection date <input type="date" id="date"></label>
+      <button type="button" id="clear" class="secondary">Show all</button>
+      <button type="button" id="export">Export CSV</button>
+    </div>
+    <p>Demo storage: this list shows only bookings made in this browser.</p>
+    <p id="message" role="status"></p>
+    <div class="scroll"><table>
+      <thead><tr><th>Reference</th><th>Status</th><th>Collection</th><th>Return</th><th>Student</th><th>Items</th><th>Total</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table></div>
+  </div>
+  <script src="/store.js"></script>
+  <script src="/admin/admin.js"></script>
+</body>
+</html>

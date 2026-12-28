@@ -1,0 +1,20 @@
+CREATE TABLE IF NOT EXISTS bookings (
+  id INTEGER PRIMARY KEY,
+  reference TEXT NOT NULL UNIQUE,
+  created_at TEXT NOT NULL,
+  status TEXT NOT NULL DEFAULT 'booked',
+  paid INTEGER NOT NULL DEFAULT 0,
+  name TEXT NOT NULL,
+  email TEXT NOT NULL,
+  phone TEXT NOT NULL,
+  university TEXT NOT NULL,
+  address TEXT NOT NULL,
+  items TEXT NOT NULL,
+  other_description TEXT NOT NULL,
+  collection_date TEXT NOT NULL,
+  slot TEXT NOT NULL,
+  return_date TEXT NOT NULL,
+  return_address TEXT NOT NULL,
+  months INTEGER NOT NULL,
+  total_pence INTEGER NOT NULL
+);

@@ -1,0 +1,18 @@
+{
+  "name": "student-storage-demo",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Proof of concept: student storage booking. Localhost only.",
+  "scripts": {
+    "vendor": "cp node_modules/flatpickr/dist/flatpickr.min.js node_modules/flatpickr/dist/flatpickr.min.css public/vendor/flatpickr/",
+    "start": "npm run vendor && wrangler dev --ip 127.0.0.1 --port 3000",
+    "deploy": "npm run vendor && wrangler deploy"
+  },
+  "dependencies": {
+    "express": "^5.3.0",
+    "flatpickr": "^4.6.13"
+  },
+  "devDependencies": {
+    "wrangler": "^4.177.0"
+  }
+}
