@@ -1,4 +1,6 @@
 const $ = (s) => document.querySelector(s);
+const panel = $('.panel-body'); // only on the landing page, where the form floats
+const toTop = () => (panel ? panel.scrollTo(0, 0) : window.scrollTo(0, 0));
 const form = $('#form');
 const money = (p) => `£${(p / 100).toFixed(2)}`;
 const fmtDate = (s) => (s ? new Date(`${s}T12:00:00`).toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'long', year: 'numeric' }) : '');
@@ -26,7 +28,7 @@ function payload() {
 
 function showErrors(errors = {}) {
   document.querySelectorAll('.error').forEach((p) => { p.textContent = errors[p.dataset.for] || ''; });
-  document.querySelector(`.step[data-step="${step}"] .error:not(:empty)`)?.scrollIntoView({ block: 'center' });
+  document.querySelector(`.step[data-step="${step}"] .error:not(:empty)`)?.scrollIntoView({ block: 'nearest' });
 }
 
 // ---------- price summary (calculated by the server) ----------
@@ -121,10 +123,11 @@ async function refreshAvailability() {
 }
 
 function buildPickers() {
-  const opts = { dateFormat: 'Y-m-d', altInput: true, altFormat: 'D j F Y', disableMobile: true, locale: { firstDayOfWeek: 1 } };
+  const opts = { dateFormat: 'Y-m-d', altInput: true, altFormat: 'D j F Y', disableMobile: true, inline: Boolean(panel), locale: { firstDayOfWeek: 1 } };
   collectionPicker = flatpickr('#collectionDate', {
     ...opts,
     onChange: ([d]) => {
+      if (panel) setTimeout(() => $('#slots').scrollIntoView({ block: 'nearest' }), 0);
       state.collectionDate = d ? d.toLocaleDateString('en-CA') : '';
       renderSlots();
       if (state.collectionDate) {
@@ -151,7 +154,7 @@ function goTo(n) {
   $('#formError').textContent = '';
   if (n === 3) refreshAvailability();
   if (n === 5) renderReview();
-  window.scrollTo(0, 0);
+  toTop();
 }
 
 function renderReview() {
@@ -203,7 +206,9 @@ async function submit(event) {
 
 function showDone({ reference, total_pence: total }) {
   form.hidden = true;
-  $('#progress').hidden = true;
+  const steps = document.querySelectorAll('#progress li');
+  if (steps.length === 6) steps.forEach((li, i) => li.classList.toggle('current', i === 5));
+  else $('#progress').hidden = true;
   $('#done').hidden = false;
   $('#reference').textContent = reference;
   $('#doneTotal').textContent = money(total);
@@ -214,7 +219,7 @@ function showDone({ reference, total_pence: total }) {
     $('#pay').textContent = ok ? 'Paid (simulated)' : 'Pay now';
     $('#pay').disabled = ok;
   };
-  window.scrollTo(0, 0);
+  toTop();
 }
 
 (async function init() {

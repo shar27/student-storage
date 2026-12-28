@@ -6,13 +6,50 @@
   <title>Student Storage Demo</title>
   <link rel="stylesheet" href="/vendor/flatpickr/flatpickr.min.css">
   <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/landing.css">
 </head>
-<body>
+<body class="landing">
   <header><strong>Student Storage Demo</strong><span>Demo only: no real payments or emails</span></header>
-  <div class="hero"><h2>Leave your stuff <mark>with us.</mark></h2><p>We collect your boxes, store them, and bring them back.</p></div>
-  <ol id="progress"><li>Details</li><li>Items</li><li>Collection</li><li>Return</li><li>Review</li></ol>
 
-  <main>
+  <div class="layout">
+    <div class="content">
+      <section class="intro">
+        <h1>Leave your stuff <mark>with us.</mark></h1>
+        <p>We collect your boxes, store them, and bring them back. Book it all on this page.</p>
+        <button type="button" class="open-booking">Book now</button>
+      </section>
+
+      <section>
+        <h2>How it works</h2>
+        <ol class="cards">
+          <li><strong>Book</strong>Tell us what you have and pick your dates.</li>
+          <li><strong>We collect</strong>From your hall or flat, morning or afternoon.</li>
+          <li><strong>We store</strong>You pay per item, per month.</li>
+          <li><strong>We return</strong>To the same address or a new one.</li>
+        </ol>
+      </section>
+
+      <section>
+        <h2>Prices</h2>
+        <ul id="prices" class="cards"></ul>
+        <p class="hint" id="priceNote"></p>
+      </section>
+
+      <section>
+        <h2>Questions</h2>
+        <details><summary>How much notice do you need?</summary><p id="faqNotice"></p></details>
+        <details><summary>How is a month counted?</summary><p id="faqMonth"></p></details>
+        <details><summary>Why is a date greyed out?</summary><p>It is in the past, too soon, or fully booked.</p></details>
+        <details><summary>Will I be charged?</summary><p>No. This is a demo: payment is simulated and no email is sent.</p></details>
+      </section>
+    </div>
+
+    <div class="panel" id="panel" role="region" aria-label="Book storage">
+      <div class="panel-head">
+        <div class="panel-title"><strong>Book storage</strong><button type="button" id="closeBooking" class="secondary" aria-label="Close booking form">✕</button></div>
+        <ol id="progress"><li>Details</li><li>Items</li><li>Collection</li><li>Return</li><li>Review</li><li>Done</li></ol>
+      </div>
+      <div class="panel-body">
     <form id="form" novalidate>
       <section class="step" data-step="1">
         <h1>Your details</h1>
@@ -35,14 +72,14 @@
       <section class="step" data-step="3" hidden>
         <h1>Collection</h1>
         <p class="hint">Greyed-out dates are full, past, or too soon.</p>
-        <label>Collection date <input id="collectionDate" placeholder="Choose a date"></label><p class="error" data-for="collectionDate"></p>
+        <div class="date-label">Collection date</div><input id="collectionDate" placeholder="Choose a date"><p class="error" data-for="collectionDate"></p>
         <fieldset id="slots"><legend>Time slot</legend></fieldset>
         <p class="error" data-for="slot"></p>
       </section>
 
       <section class="step" data-step="4" hidden>
         <h1>Return</h1>
-        <label>Return date <input id="returnDate" placeholder="Choose a date"></label><p class="error" data-for="returnDate"></p>
+        <div class="date-label">Return date</div><input id="returnDate" placeholder="Choose a date"><p class="error" data-for="returnDate"></p>
         <label class="inline"><input type="checkbox" name="sameAddress" checked> Return to my collection address</label>
         <div id="returnWrap" hidden>
           <label>Return address <textarea name="returnAddress" rows="3"></textarea></label><p class="error" data-for="returnAddress"></p>
@@ -71,14 +108,19 @@
       <p><a href="/">Make another booking</a></p>
     </section>
 
+      </div>
     <aside id="summary" aria-live="polite">
       <h2>Price summary</h2>
       <div id="summaryBody"></div>
     </aside>
-  </main>
+    </div>
+  </div>
+
+  <button type="button" class="fab open-booking">Book now</button>
 
   <script src="/vendor/flatpickr/flatpickr.min.js"></script>
   <script src="/store.js"></script>
   <script src="/app.js"></script>
+  <script src="/landing.js"></script>
 </body>
 </html>

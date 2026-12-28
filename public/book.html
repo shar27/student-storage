@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Student Storage Demo</title>
+  <link rel="stylesheet" href="/vendor/flatpickr/flatpickr.min.css">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header><strong>Student Storage Demo</strong><span>Demo only: no real payments or emails</span></header>
+  <div class="hero"><h2>Leave your stuff <mark>with us.</mark></h2><p>We collect your boxes, store them, and bring them back.</p></div>
+  <ol id="progress"><li>Details</li><li>Items</li><li>Collection</li><li>Return</li><li>Review</li></ol>
+
+  <main>
+    <form id="form" novalidate>
+      <section class="step" data-step="1">
+        <h1>Your details</h1>
+        <label>Name <input name="name" autocomplete="name"></label><p class="error" data-for="name"></p>
+        <label>Student email <input name="email" type="email" autocomplete="email" placeholder="you@uni.ac.uk"></label><p class="error" data-for="email"></p>
+        <label>Phone <input name="phone" type="tel" autocomplete="tel"></label><p class="error" data-for="phone"></p>
+        <label>University <input name="university"></label><p class="error" data-for="university"></p>
+        <label>Hall or flat address <textarea name="address" rows="3" autocomplete="street-address"></textarea></label><p class="error" data-for="address"></p>
+      </section>
+
+      <section class="step" data-step="2" hidden>
+        <h1>Your items</h1>
+        <div id="items"></div>
+        <p class="error" data-for="items"></p>
+        <div id="otherWrap" hidden>
+          <label>Describe your other item(s) <textarea name="otherDescription" rows="2"></textarea></label><p class="error" data-for="otherDescription"></p>
+        </div>
+      </section>
+
+      <section class="step" data-step="3" hidden>
+        <h1>Collection</h1>
+        <p class="hint">Greyed-out dates are full, past, or too soon.</p>
+        <label>Collection date <input id="collectionDate" placeholder="Choose a date"></label><p class="error" data-for="collectionDate"></p>
+        <fieldset id="slots"><legend>Time slot</legend></fieldset>
+        <p class="error" data-for="slot"></p>
+      </section>
+
+      <section class="step" data-step="4" hidden>
+        <h1>Return</h1>
+        <label>Return date <input id="returnDate" placeholder="Choose a date"></label><p class="error" data-for="returnDate"></p>
+        <label class="inline"><input type="checkbox" name="sameAddress" checked> Return to my collection address</label>
+        <div id="returnWrap" hidden>
+          <label>Return address <textarea name="returnAddress" rows="3"></textarea></label><p class="error" data-for="returnAddress"></p>
+        </div>
+      </section>
+
+      <section class="step" data-step="5" hidden>
+        <h1>Review and confirm</h1>
+        <dl id="review"></dl>
+      </section>
+
+      <p class="error" id="formError" role="alert"></p>
+      <nav>
+        <button type="button" id="back" class="secondary">Back</button>
+        <button type="submit" id="next">Continue</button>
+      </nav>
+    </form>
+
+    <section id="done" hidden>
+      <h1>Booking confirmed</h1>
+      <p>Your reference is</p>
+      <p id="reference"></p>
+      <p>Total: <strong id="doneTotal"></strong></p>
+      <button type="button" id="pay">Pay now</button>
+      <p class="hint" id="payNote">Simulated: no card details needed and no money is taken.</p>
+      <p><a href="/">Make another booking</a></p>
+    </section>
+
+    <aside id="summary" aria-live="polite">
+      <h2>Price summary</h2>
+      <div id="summaryBody"></div>
+    </aside>
+  </main>
+
+  <script src="/vendor/flatpickr/flatpickr.min.js"></script>
+  <script src="/store.js"></script>
+  <script src="/app.js"></script>
+</body>
+</html>
