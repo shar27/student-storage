@@ -28,5 +28,6 @@ module.exports = {
     afternoon: { label: 'Afternoon (1pm to 5pm)', start: '13:00', capacity: 3 },
   },
 
-  studentEmailSuffix: '.ac.uk',
+  // Any email is accepted for testing. Set to '.ac.uk' to require a student address.
+  studentEmailSuffix: '',
 };

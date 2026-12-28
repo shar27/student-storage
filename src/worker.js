@@ -73,7 +73,9 @@ function validate(body, upTo = 4) {
   };
   if (b.name.length < 2) errors.name = 'Enter your name.';
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(b.email) || !b.email.endsWith(config.studentEmailSuffix)) {
-    errors.email = `Enter your student email (ending ${config.studentEmailSuffix}).`;
+    errors.email = config.studentEmailSuffix
+      ? `Enter your student email (ending ${config.studentEmailSuffix}).`
+      : 'Enter a valid email address.';
   }
   if (!/^\+?[\d ()-]{7,20}$/.test(b.phone) || b.phone.replace(/\D/g, '').length < 7) errors.phone = 'Enter a valid phone number.';
   if (b.university.length < 2) errors.university = 'Enter your university.';
